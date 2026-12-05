@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1c1a1a">
   <title>Merry Christmas!</title>
+  <script>
+    if (window.location.pathname.endsWith('/source/shell.html')) {
+      window.location.replace(new URL('../index.html', window.location.href).href);
+    }
+  </script>
   <style>
     :root {
       color-scheme: dark;

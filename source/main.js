@@ -10,7 +10,6 @@ import { layout, buildEnvelope, buildLibrary } from './architecture.js';
 import { armchair, buildHearth, piano, garland } from './furniture.js';
 import { buildTree } from './tree.js';
 import { buildToys } from './toys.js';
-import { buildSleepingRabbit } from './rabbit.js';
 import { loadFramePhotos } from './photoAssets.js';
 import { atmosphere } from './atmosphere.js';
 
@@ -199,7 +198,6 @@ async function install() {
   for (const chair of chairs)contact(scene,chair.position.x,chair.position.z,2.38,2.24);
   const updateTreeLights=buildTree(scene,framePhotos);
   buildToys(scene,chairs,flames);
-  const updateRabbit=buildSleepingRabbit(scene);
   for(const wall of world.walls.slice(0,1)){
     garland(wall,0,7.83,.48,9.6,.32,140);
   }
@@ -303,7 +301,6 @@ async function install() {
       haze.material.opacity=.31+flicker*.47;
     }
     updateTreeLights(t,lighting.daylight);
-    updateRabbit(t);
     renderer.toneMappingExposure=lighting.exposure;
     bloom.strength=lighting.bloom;
     scene.fog.color.copy(lighting.fog);
