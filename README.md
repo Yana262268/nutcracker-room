@@ -2,7 +2,7 @@
 
 An interactive Three.js scene inspired by *The Nutcracker*.
 
-Open the live site at https://yanaaa.top when DNS and GitHub Pages finish propagating.
+Open the live site at https://xmas.yanaaa.top.
 
 ## Controls
 
