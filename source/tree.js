@@ -201,24 +201,30 @@ function ornaments(p,random) {
 }
 
 const frameStories = [
-  { title: 'Family photograph', height: 3.88, tilt: -.065 },
-  { title: 'Sailing photograph', height: 3.12, tilt: .075 },
-  { title: 'Together photograph', height: 4.66, tilt: -.05 }
+  { title: 'Family photograph', photoIndex: 0, height: 3.88, azimuth: -.34, tilt: -.065 },
+  { title: 'Sailing photograph', photoIndex: 1, height: 3.12, azimuth: -.34 + TAU / 3, tilt: .075 },
+  { title: 'Together photograph', photoIndex: 2, height: 4.66, azimuth: -.34 + 2 * TAU / 3, tilt: -.05 },
+  { title: 'Family photograph', photoIndex: 0, height: 2.00, azimuth: -.70, tilt: .055 },
+  { title: 'Sailing photograph', photoIndex: 1, height: 2.16, azimuth: .40, tilt: -.07 },
+  { title: 'Together photograph', photoIndex: 2, height: 4.22, azimuth: .70, tilt: .06 },
+  { title: 'Sailing photograph', photoIndex: 1, height: 5.65, azimuth: -.30, tilt: -.055 },
+  { title: 'Together photograph', photoIndex: 2, height: 5.55, azimuth: 2.20, tilt: .05 },
+  { title: 'Family photograph', photoIndex: 0, height: 2.18, azimuth: 4.08, tilt: -.06 }
 ];
 
 function memoryFrame(parent, story, index, hangPoints, map) {
-  const azimuth = -.34 + index * TAU / frameStories.length;
+  const azimuth = story.azimuth;
   const radius = radiusAt(story.height - .50) + .13;
   const mount = group(parent, `Memory ornament ${index + 1}`, Math.sin(azimuth) * radius, story.height, Math.cos(azimuth) * radius, azimuth);
   const frame = group(mount, story.title);
   frame.rotation.set(-.07, 0, story.tilt);
   const border = .115;
-  const height = index === 0 ? 1.10 : 1.22;
+  const height = story.photoIndex === 0 ? 1.10 : 1.22;
   const pictureHeight = height - .28;
   const pictureWidth = pictureHeight * map.image.width / map.image.height;
   const width = pictureWidth + .28;
-  const wood = paint(index === 1 ? '#6c3d2f' : '#4f3029', palette.wood);
-  const trim = index === 1 ? mats.paleGold : mats.gold;
+  const wood = paint(story.photoIndex === 1 ? '#6c3d2f' : '#4f3029', palette.wood);
+  const trim = story.photoIndex === 1 ? mats.paleGold : mats.gold;
 
   softBox(frame, wood, 0, 0, 0, width, height, .095, .032);
   softBox(frame, mats.mahogany, 0, 0, -.052, width - .19, height - .18, .026, .016, false);
@@ -242,7 +248,7 @@ function memoryFrame(parent, story, index, hangPoints, map) {
   const glass = new T.MeshPhysicalMaterial({ color: 0xfff4dd, transparent: true, opacity: .075, roughness: .62, metalness: 0, depthWrite: false, side: T.DoubleSide });
   mesh(frame, new T.PlaneGeometry(width - border * 2.55, height - border * 2.6), glass, 0, -.005, .137, false);
   const ring = mesh(frame, new T.TorusGeometry(.068, .011, 7, 18), mats.gold, 0, height / 2 + .095, .075, false);
-  ring.rotation.z = .14 * (index - 1);
+  ring.rotation.z = .14 * (story.photoIndex - 1);
   ball(frame, mats.red, -.075, height / 2 + .13, .078, .064, .044, .032, false).rotation.z = -.35;
   ball(frame, mats.red, .075, height / 2 + .13, .078, .064, .044, .032, false).rotation.z = .35;
   ball(frame, mats.gold, 0, height / 2 + .14, .095, .027, .027, .022, false);
@@ -328,7 +334,7 @@ export function buildTree(scene, framePhotos) {
   sash(p);
   const updateLights=strings(p,random);
   ornaments(p,random);
-  for(const [index,story] of frameStories.entries()) memoryFrame(p,story,index,hangPoints,framePhotos[index]);
+  for(const [index,story] of frameStories.entries()) memoryFrame(p,story,index,hangPoints,framePhotos[story.photoIndex]);
   pinecone(p, 1.92, 4.42, 1.05, .78, .4);
   pinecone(p, -1.95, 3.23, 1.46, .68, -.4);
   pinecone(p, .52, 1.68, 2.28, .55, .2);
